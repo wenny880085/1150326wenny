@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-tw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>母親節比賽遊戲</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffe6f2;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #ff69b4;
+        }
+        #game {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .question {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        button {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        button:hover {
+            background-color: #ff1493;
+        }
+        #score {
+            font-size: 20px;
+            margin-top: 20px;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1>母親節比賽遊戲</h1>
+    <div id="game">
+        <div id="question-container">
+            <div class="question" id="question"></div>
+            <div class="options" id="options"></div>
+        </div>
+        <div id="score">得分: <span id="score-value">0</span></div>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "母親節是哪一天？",
+                options: ["5月第一個星期日", "5月第二個星期日", "5月第三個星期日", "5月最後一個星期日"],
+                answer: 1
+            },
+            {
+                question: "母親節的代表花是什麼？",
+                options: ["玫瑰", "康乃馨", "鬱金香", "百合"],
+                answer: 1
+            },
+            {
+                question: "母親節的顏色通常是什麼？",
+                options: ["紅色", "粉紅色", "藍色", "黃色"],
+                answer: 1
+            },
+            {
+                question: "母親節起源於哪個國家？",
+                options: ["美國", "英國", "法國", "中國"],
+                answer: 0
+            },
+            {
+                question: "母親節的英文是什麼？",
+                options: ["Father's Day", "Mother's Day", "Children's Day", "Grandparent's Day"],
+                answer: 1
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const questionElement = document.getElementById('question');
+        const optionsElement = document.getElementById('options');
+        const scoreValueElement = document.getElementById('score-value');
+        const resultElement = document.getElementById('result');
+
+        function loadQuestion() {
+            const currentQuestion = questions[currentQuestionIndex];
+            questionElement.textContent = currentQuestion.question;
+            optionsElement.innerHTML = '';
+            currentQuestion.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.onclick = () => selectAnswer(index);
+                optionsElement.appendChild(button);
+            });
+        }
+
+        function selectAnswer(selectedIndex) {
+            const currentQuestion = questions[currentQuestionIndex];
+            if (selectedIndex === currentQuestion.answer) {
+                score++;
+                scoreValueElement.textContent = score;
+                resultElement.textContent = "正確！";
+            } else {
+                resultElement.textContent = "錯誤！正確答案是：" + currentQuestion.options[currentQuestion.answer];
+            }
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                setTimeout(() => {
+                    resultElement.textContent = '';
+                    loadQuestion();
+                }, 2000);
+            } else {
+                setTimeout(() => {
+                    resultElement.textContent = `遊戲結束！你的總得分是 ${score}/${questions.length}`;
+                    optionsElement.innerHTML = '<button onclick="restartGame()">重新開始</button>';
+                }, 2000);
+            }
+        }
+
+        function restartGame() {
+            currentQuestionIndex = 0;
+            score = 0;
+            scoreValueElement.textContent = score;
+            resultElement.textContent = '';
+            loadQuestion();
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>
